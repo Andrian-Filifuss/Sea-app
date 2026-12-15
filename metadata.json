@@ -1,0 +1,6 @@
+{
+  "name": "Sea",
+  "description": "Aplikasi pencari teman lokal dan mancanegara bertema laut dengan game strategi, cerita terdekat, memancing, voice room, dan game bola 20 stage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account, phone verification, language, and daily token quotas",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "authProvider": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "displayName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "UNSET"] },
+        "preferredGender": { "type": "string", "enum": ["OPPOSITE", "SAME", "ANY"] },
+        "avatarId": { "type": "string" },
+        "bio": { "type": "string" },
+        "country": { "type": "string" },
+        "interests": { "type": "array" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "searchTokens": { "type": "integer" },
+        "fishingQuota": { "type": "integer" },
+        "ballGameBonusTokensToday": { "type": "integer" },
+        "ballGameStagesCleared": { "type": "integer" },
+        "lastResetDate": { "type": "string" },
+        "appLanguage": { "type": "string" },
+        "blockedUserIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "email",
+        "authProvider",
+        "phoneNumber",
+        "phoneVerified",
+        "displayName",
+        "gender",
+        "preferredGender",
+        "avatarId",
+        "bio",
+        "country",
+        "interests",
+        "latitude",
+        "longitude",
+        "searchTokens",
+        "fishingQuota",
+        "ballGameBonusTokensToday",
+        "ballGameStagesCleared",
+        "lastResetDate",
+        "appLanguage",
+        "blockedUserIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII discovery profile used for nearby and international matching",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE"] },
+        "preferredGender": { "type": "string", "enum": ["OPPOSITE", "SAME", "ANY"] },
+        "avatarId": { "type": "string" },
+        "bio": { "type": "string" },
+        "country": { "type": "string" },
+        "interests": { "type": "array" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "discoverable": { "type": "boolean" },
+        "fishingActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "gender",
+        "preferredGender",
+        "avatarId",
+        "bio",
+        "country",
+        "interests",
+        "latitude",
+        "longitude",
+        "discoverable",
+        "fishingActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "1-on-1 chat room with 10/20/30 message consent gates and profile visibility flags",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "partnerId": { "type": "string" },
+        "partnerName": { "type": "string" },
+        "partnerAvatarId": { "type": "string" },
+        "partnerGender": { "type": "string" },
+        "partnerCountry": { "type": "string" },
+        "partnerBot": { "type": "boolean" },
+        "sourceType": { "type": "string", "enum": ["MATCH", "FISHING"] },
+        "gameWon": { "type": "boolean" },
+        "gameType": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "consent10UserA": { "type": "string" },
+        "consent10UserB": { "type": "string" },
+        "consent20UserA": { "type": "string" },
+        "consent20UserB": { "type": "string" },
+        "profileVisibleAToB": { "type": "boolean" },
+        "profileVisibleBToA": { "type": "boolean" },
+        "blockedBy": { "type": "string" },
+        "botRepliedOnce": { "type": "boolean" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "memberUids",
+        "partnerId",
+        "partnerName",
+        "partnerAvatarId",
+        "partnerGender",
+        "partnerCountry",
+        "partnerBot",
+        "sourceType",
+        "gameWon",
+        "gameType",
+        "messageCount",
+        "consent10UserA",
+        "consent10UserB",
+        "consent20UserA",
+        "consent20UserB",
+        "profileVisibleAToB",
+        "profileVisibleBToA",
+        "blockedBy",
+        "botRepliedOnce",
+        "lastMessage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a chat room",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "hasSensitiveWarning": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "memberUids", "text", "hasSensitiveWarning", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Cerita status supporting text, photo, and video within 20km or unlocked via 20+ chats",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarId": { "type": "string" },
+        "authorGender": { "type": "string" },
+        "contentText": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["TEXT", "PHOTO", "VIDEO"] },
+        "mediaUri": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "likesCount": { "type": "integer" },
+        "likedBy": { "type": "array" },
+        "commentsCount": { "type": "integer" },
+        "visibilityScope": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorAvatarId",
+        "authorGender",
+        "contentText",
+        "mediaType",
+        "mediaUri",
+        "latitude",
+        "longitude",
+        "likesCount",
+        "likedBy",
+        "commentsCount",
+        "visibilityScope",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoryComment": {
+      "title": "StoryComment",
+      "description": "Comment on a Cerita story",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storyId", "authorId", "authorName", "authorAvatarId", "text", "createdAt"]
+    },
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Live voice chat room with max 5 participants",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "title": { "type": "string" },
+        "language": { "type": "string" },
+        "active": { "type": "boolean" },
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostId",
+        "hostName",
+        "title",
+        "language",
+        "active",
+        "participantUids",
+        "participantNames",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification for fishing matches and chat consent alerts",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "relatedRoomId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "relatedRoomId", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only private user record including PII and daily tokens"
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII discovery profiles for nearby and global matching"
+    },
+    "/chat_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "1-on-1 chat rooms with milestone consent and block flags"
+    },
+    "/chat_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a chat room"
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Cerita status posts"
+    },
+    "/stories/{storyId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/StoryComment" },
+      "description": "Comments on a Cerita status post"
+    },
+    "/voice_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VoiceRoom" },
+      "description": "Voice rooms limited to 5 participants"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User-scoped notifications"
+    }
+  }
+}
